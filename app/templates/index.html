@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>pwsec :: password security analyzer & cracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="banner">
+    <pre class="ascii">
+ ____  _  _  ____  ____  ___
+(  _ \/ )( \/ ___)(  __)/ __)
+ ) __/\ /\ /\___ \ ) _)( (__
+(__)  (_/\_)(____/(____)\___)
+</pre>
+    <div class="tag">// password security analyzer &amp; cracker</div>
+    <div class="meta">
+      <span id="hostBadge">host: <span id="host">…</span></span>
+      <span>k8s-hpa-demo &nbsp;|&nbsp; v1.0.0</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. STRENGTH ANALYZER -->
+    <section class="panel">
+      <h2><span class="prompt">$</span> analyze <span class="dim">// entropy &amp; crack-time</span></h2>
+      <p class="hint">Computes Shannon entropy and estimates crack time across MD5, SHA-256, bcrypt(10), bcrypt(14).</p>
+      <form id="formAnalyze" autocomplete="off">
+        <label for="pw1">password</label>
+        <input id="pw1" name="password" type="text" placeholder="e.g. Tr0ub4dor&amp;3" required maxlength="128" />
+        <button type="submit">[ analyze ]</button>
+      </form>
+      <pre class="output" id="outAnalyze">// waiting for input...</pre>
+    </section>
+
+    <!-- 2. BCRYPT BENCHMARK -->
+    <section class="panel">
+      <h2><span class="prompt">$</span> benchmark <span class="dim">// heavy CPU — triggers HPA</span></h2>
+      <p class="hint">Runs N bcrypt hashes at a given cost factor. Cost 12 ≈ ~250ms/hash on t3.medium.</p>
+      <form id="formBench" autocomplete="off">
+        <label for="cost">cost (10–14)</label>
+        <input id="cost" name="cost" type="number" min="10" max="14" value="12" required />
+        <label for="iter">iterations (1–50)</label>
+        <input id="iter" name="iterations" type="number" min="1" max="50" value="10" required />
+        <button type="submit">[ run benchmark ]</button>
+      </form>
+      <pre class="output" id="outBench">// waiting for input...</pre>
+    </section>
+
+    <!-- 3. DICTIONARY ATTACK -->
+    <section class="panel">
+      <h2><span class="prompt">$</span> crack <span class="dim">// dictionary attack (sha256)</span></h2>
+      <p class="hint">Hashes the input with SHA-256, then scans the rockyou dictionary for a match.</p>
+      <form id="formCrack" autocomplete="off">
+        <label for="pw3">target password</label>
+        <input id="pw3" name="password" type="text" placeholder="e.g. password123" required maxlength="32" />
+        <button type="submit">[ crack ]</button>
+      </form>
+      <pre class="output" id="outCrack">// waiting for input...</pre>
+    </section>
+
+    <!-- METRICS -->
+    <section class="panel metrics">
+      <h2><span class="prompt">$</span> metrics <span class="dim">// per-pod counters</span></h2>
+      <p class="hint">Live in-pod request counters. Refresh to read fresh values from /metrics.</p>
+      <button id="btnMetrics" type="button">[ refresh ]</button>
+      <pre class="output" id="outMetrics">// click refresh...</pre>
+    </section>
+  </main>
+
+  <footer>
+    <span class="dim">// cloud computing — la sapienza — kubernetes hpa demo</span>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
